@@ -55,6 +55,8 @@
             "qspace-pro" # 文件管理
             "iterm2" # 终端
             "anydrag" # 窗口拖放
+            "puremac" # Mac 清理软件
+            
           ];
         };
 
@@ -76,5 +78,18 @@
       darwinConfigurations."airm4" = nix-darwin.lib.darwinSystem {
         modules = [ configuration ];
       };
+
+      devShells.${system} =
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        in {
+          tex = pkgs.mkShell {
+            
+          };
+        };
+
     };
 }
