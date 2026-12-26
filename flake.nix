@@ -33,7 +33,7 @@
 
         # List packages installed in system profile. To search by name, run:
         # $ nix-env -qaP | grep wget
-        environment.systemPackages = [
+        environment.systemPackages = with pkgs; [
           vim
           git
           cmake
@@ -48,6 +48,7 @@
           enable = true;
           casks = [
             "visual-studio-code" 
+            "google-chrome@dev"
             "miniforge" # conda
             "loop" # 分屏
             "hammerspoon" # 系统快捷键
@@ -66,6 +67,7 @@
         # Used for backwards compatibility, please read the changelog before changing.
         # $ darwin-rebuild changelog
         system.stateVersion = 6;
+        system.primaryUser = "neolux";
       };
     in
     {
