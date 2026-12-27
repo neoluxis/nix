@@ -13,9 +13,15 @@ function check_airm4_environment() {
     print -u2 'Oh My Zsh 或 git 插件未加载'
     fail=1
   fi
+  local identity="$PWD/credentials/identity.local" origin
+  if ! git check-ignore -q credentials/identity.local || [[ -n $(git ls-files -- credentials/) ]]; then
+    print -u2 '请检查 credentials/ 的忽略规则和 Git 跟踪状态'
+    fail=1
+  fi
   for tool in user.name user.email; do
-    if ! git config --global --includes --get "$tool" >/dev/null; then
-      print -u2 "Git 缺少 $tool"
+    origin=$(git config --global --includes --show-origin --get "$tool" | cut -f1)
+    if [[ "$origin" != "file:$identity" ]]; then
+      print -u2 "Git 未从 $identity 读取 $tool，请检查私有文件和 Git include 路径"
       fail=1
     fi
   done

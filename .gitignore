@@ -5,3 +5,6 @@
 result
 result-*
 *.local.nix
+
+# 私有设备间单独迁移，公开模板放在 credentials.example/。
+/credentials/

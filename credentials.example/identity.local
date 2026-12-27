@@ -1,0 +1,4 @@
+# 公开模板。请在 credentials/ 的副本里填写真实信息。
+[user]
+    name = Your Name
+    email = you@example.com

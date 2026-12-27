@@ -15,4 +15,8 @@
 
 首次使用前阅读[安装和迁移](docs/installation.md)。日常维护参见[使用指南](docs/usage.md)、[模块结构](docs/architecture.md)和[故障排查与回滚](docs/troubleshooting.md)。
 
-只在用户终端运行 Make，系统切换会在需要时请求管理员权限。提交前检查 Git 差异，私有 Git 身份、凭据、Conda 环境和缓存留在仓库外。
+只在用户终端运行 Make，系统切换会在需要时请求管理员权限。Conda 环境和缓存留在仓库外。
+
+## 私有配置
+
+Git 直接使用 `~/nix/credentials/identity.local` 里的姓名和邮箱。编辑后下次执行 Git 即生效。Git 忽略整个 `credentials/` 目录，新设备需要单独传输它。参见[公开模板](credentials.example/identity.local)和[私有配置迁移说明](docs/installation.md#私有配置迁移)。

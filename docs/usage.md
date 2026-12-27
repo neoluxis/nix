@@ -6,7 +6,7 @@
 - GUI 软件添加到 darwin/homebrew 的分类模块。配置不自动卸载清单外的应用，也不在切换时主动升级已安装软件。
 - 字体添加到 shared/fonts.nix。MacTeX 由 Homebrew 提供，TeX 环境沿用系统字体和软件版本。
 - 编辑 dotfiles 下的源文件再运行 `make home`。用户目录中的受管文件通常链接到只读的 Nix Store。不要用 conda init、pip config set 等工具直接重写它们。
-- Hammerspoon 使用 Ctrl + Cmd + R 重载，Ctrl + Cmd + T 打开 iTerm 窗口。修改 Git 身份用 `git config --file ~/.config/git/identity.local`。
+- Hammerspoon 使用 Ctrl + Cmd + R 重载，Ctrl + Cmd + T 打开 iTerm 窗口。修改 Git 身份可直接编辑 `~/nix/credentials/identity.local`，无需重新运行 `make home`。
 - Conda 保留原有渠道，默认不激活 base。pip 和 uv 的用户配置沿用 CERNET 镜像，项目配置或环境变量可能覆盖它。
 - `make update` 只更新锁文件。核对差异后单独检查和切换。升级依赖时保持两个 stateVersion 不变，除非主动执行兼容性迁移。
 
