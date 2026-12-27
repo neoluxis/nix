@@ -4,5 +4,7 @@
     "lattice"
     "typora"
     "vlc"
+    "zotero"
+    "libreoffice"
   ];
 }
