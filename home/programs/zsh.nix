@@ -22,7 +22,7 @@
         "copybuffer"
         "uv"
       ];
-      theme = "rkj-repos";
+      theme = ""; # 提示符由 Starship 管理
     };
     # fzf 会恢复 ZLE 选项，只在有行编辑器的终端中加载快捷键。
     initContent = lib.mkOrder 1000 ''

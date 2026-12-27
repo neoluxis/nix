@@ -1,0 +1,85 @@
+# rkj-repos 双行布局。仅在仓库中显示尖括号内的 Git 信息。
+add_newline = false
+command_timeout = 1000
+format = '''
+[┌─\[](bold blue)$username@$hostname[\] - \[](bold blue)$directory[\] - \[](bold blue)$time[\]](bold blue)
+[└─\[](bold blue)$status[\]](bold blue) ([<](bold blue)$git_branch$git_commit$git_status[>](bold blue) )$nix_shell$conda$python$cpp$c$rust$golang$nodejs$cmd_duration$character'''
+
+[username]
+show_always = true
+style_user = "bold green"
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = false
+style = "cyan"
+format = '[$hostname]($style)'
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+style = "bold white"
+format = '[$path]($style)'
+
+[time]
+disabled = false
+time_format = "%Y-%m-%d %H:%M:%S"
+format = '[$time](yellow)'
+
+[status]
+disabled = false
+success_symbol = "0"
+format = '[$status](bold magenta)'
+
+[git_branch]
+format = '[$branch](bold magenta)'
+
+[git_commit]
+only_detached = false
+commit_hash_length = 7
+format = ' [$hash](blue)'
+
+[git_status]
+format = '( [$all_status$ahead_behind]($style))'
+style = "bold yellow"
+staged = "+"
+modified = "✱"
+deleted = "✗"
+renamed = "➦"
+conflicted = "✂"
+untracked = "✈"
+
+[nix_shell]
+format = '[Nix Shell](bold cyan) '
+
+[conda]
+ignore_base = false
+format = '[Conda:$environment](bold green) '
+
+[python]
+detect_extensions = []
+detect_files = []
+detect_folders = []
+detect_env_vars = ["CONDA_PREFIX", "VIRTUAL_ENV"]
+python_binary = ["python"]
+format = '([Python $version](yellow) )(\([$virtualenv](yellow)\) )'
+
+[cpp]
+disabled = false
+format = '[C++ $version](bold cyan) '
+
+[c]
+format = '[C $version](cyan) '
+
+[nodejs]
+# TorchScript 模型也使用 .ts，单个 .ts 文件不触发 Node.js 检测。
+detect_extensions = ["js", "mjs", "cjs", "mts", "cts"]
+format = '([Node.js $version]($style) )'
+
+[cmd_duration]
+min_time = 2000
+format = '[$duration](yellow) '
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"

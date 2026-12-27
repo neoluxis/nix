@@ -10,6 +10,14 @@
 - Conda 保留原有渠道，默认不激活 base。pip 和 uv 的用户配置沿用 CERNET 镜像，项目配置或环境变量可能覆盖它。
 - `make update` 只更新锁文件。核对差异后单独检查和切换。升级依赖时保持两个 stateVersion 不变，除非主动执行兼容性迁移。
 
+## Starship 双行提示符
+
+Oh My Zsh 加载插件，Starship 独立绘制提示符。编辑 `dotfiles/starship.toml` 后运行 `make home`，再新开终端。可先用 `STARSHIP_CONFIG="$PWD/dotfiles/starship.toml" starship prompt -s 1` 预览失败状态。
+
+第一行显示用户、主机、当前路径和 24 小时时间。第二行显示上一条命令的退出码、Git 分支和短哈希、开发环境及超过两秒的命令耗时。Git 标记中 `+` 表示暂存，`✱` 表示修改，`✈` 表示未跟踪，`⇡` 表示本地提交领先。
+
+Python 版本仅在激活 Conda 或 venv 时显示，读取当前环境的 `python`。退出环境后不再显示系统 Python。单个 `.ts` 文件不会触发 Node.js 提示，含 `package.json` 的项目仍可显示 Node.js 版本。Starship 外部命令的超时上限为 1 秒。
+
 ## Zsh 快捷操作
 
 | 操作 | 用途 |
