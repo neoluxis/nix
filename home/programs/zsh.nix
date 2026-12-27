@@ -34,6 +34,8 @@
       ll = "eza -lah";
       la = "eza -a";
       gs = "git status";
+      a = "conda activate";
+      da = "conda deactivate";
     };
   };
 }
