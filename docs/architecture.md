@@ -8,6 +8,7 @@
 | `darwin` | Nix 缓存、系统工具、Mac 偏好、字体、分类的 Homebrew 清单 |
 | `home` | 用户软件与程序模块，Mac 特有配置放在 darwin.nix |
 | `shared/fonts.nix` | Maple Mono NF CN 和霞鹜文楷的 Nix 软件包列表 |
+| `packages/darwin` | 随系统安装的 macOS 应用和独立构建示例，参见 [DMG 打包示例](dmg.md) |
 | `dotfiles` | Hammerspoon、Conda、pip、uv 的原始配置 |
 | `shells` | C++ 和基于已安装 MacTeX 的 TeX 环境 |
 

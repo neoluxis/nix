@@ -30,7 +30,7 @@ update:
 	nix flake update
 
 fmt:
-	nix fmt -- flake.nix $$(find darwin home hosts shared shells -name '*.nix' -type f)
+	nix fmt -- flake.nix $$(find darwin home hosts packages shared shells -name '*.nix' -type f)
 
 generations:
 	ls -ld /nix/var/nix/profiles/system /nix/var/nix/profiles/system-*-link

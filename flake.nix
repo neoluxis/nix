@@ -35,7 +35,10 @@
         extraSpecialArgs = { inherit username; };
         modules = [ ./hosts/airm4/home.nix ];
       };
-      packages.${system}.home-manager = home-manager.packages.${system}.home-manager;
+      packages.${system} = (import ./packages/darwin pkgs) // {
+        inherit (home-manager.packages.${system}) home-manager;
+        spaceknife = pkgs.callPackage ./packages/darwin/spaceknife.nix { };
+      };
       devShells.${system} = import ./shells pkgs;
       formatter.${system} = pkgs.nixfmt;
       checks.${system} = {
