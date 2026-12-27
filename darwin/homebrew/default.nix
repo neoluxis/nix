@@ -4,6 +4,7 @@
     ./productivity.nix
     ./ai.nix
     ./applications.nix
+    ./mas.nix
   ];
   homebrew = {
     enable = true;
