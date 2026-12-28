@@ -9,9 +9,9 @@
   homebrew = {
     enable = true;
     onActivation = {
-      autoUpdate = false;
-      upgrade = false;
-      cleanup = "none";
+      autoUpdate = false; # 不自动更新缓存
+      upgrade = false; # 不自动更新系统软件
+      cleanup = "none"; # 不清理未声明的已装软件
     };
   };
 }

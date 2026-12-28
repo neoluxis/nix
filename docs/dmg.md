@@ -1,45 +1,29 @@
-# 用 Nix 管理 GitHub Release 应用
+# 用 Nix 管理 macOS 网络安装包
 
-所有 GitHub 应用都在 [versions.json](../packages/darwin/versions.json) 中手动锁定版本和 SHA-256。PiliNara 还需要填写文件名中的构建号 `build`。不使用浮动的 `latest` 地址，避免缺少稳定发布、测试版回退或下载内容与哈希不符。`make update` 仅更新 Flake 输入。
+每个软件只维护 [apps](../packages/darwin/apps) 下的一个 Nix 文件，文件名就是包名。支持 GitHub Releases 或其他直链，手动选定版本。以 [Spooky](../packages/darwin/apps/spooky.nix) 为例。
 
-## 构建和安装
+```nix
+{ zip }:
+zip rec {
+  version = "1.7.0-beta.1";
+  url = "https://github.com/rakuyoMo/Spooky/releases/download/v${version}/Spooky-${version}.zip";
+  sha256 = "14dffd82083e9ec165b10aa9d98e6ceb9c08ebf85d8f1e4856a23ba6f0e7342f";
+}
+```
 
-| Nix 输出 | 发布格式 | 执行 make airm4 后 |
-| --- | --- | --- |
-| flclash | ARM64 DMG | 安装 FlClash |
-| cmdime | ZIP | 安装 CmdIME |
-| pilinara | APFS DMG | 安装 PiliNara |
-| any-listen | ARM64 DMG | 安装 any-listen |
-| koodo-reader | ARM64 DMG | 安装 Koodo Reader |
-| spaceknife | ARM64 DMG | 只提供独立构建入口 |
+## 添加和升级
 
-`nix build .#koodo-reader` 只把结果构建到 Nix Store 并建立 result 链接。`make build` 预构建整个系统和用户环境。`make airm4` 才会将系统应用部署到 `/Applications/Nix Apps/`。DMG 和 ZIP 是下载源，无需手动挂载。
+1. 复制一个相同格式的文件。ZIP 使用 `{ zip }: zip rec { ... }`，DMG 参考 [FlClash](../packages/darwin/apps/flclash.nix)，APFS 镜像参考 [PiliNara](../packages/darwin/apps/pilinara.nix) 的 `apfs = true;`。
+2. 修改版本、下载链接和校验值。GitHub 的 64 位十六进制 SHA-256 可以直接填入 `sha256`，去掉 `sha256:` 前缀。其他来源可用 `nix-prefetch-url --type sha256 '完整下载链接'` 获取 Nix base32 值。请核实来源，选择 Apple Silicon 或通用版。
+3. 新文件先运行 `git add -N packages/darwin/apps/spooky.nix` 让 Flake 识别。替换为自己的文件名。运行 `nix build --no-link .#spooky` 单独验证，执行 `make airm4` 部署到 `/Applications/Nix Apps/`。
+4. 升级通常只需更新 `version` 和 `sha256`。通用逻辑要求解包后只有一个顶层应用，支持带子目录的压缩包，忽略应用内部的辅助程序。PKG 和多应用安装包需要单独处理。
 
-[包定义](../packages/darwin/default.nix)中的应用会随系统安装。[SpaceKnife 示例](../packages/darwin/spaceknife.nix)单独从 flake 导出。要让它也随系统安装，可把 `(pkgs.callPackage ../packages/darwin/spaceknife.nix { })` 加入 darwin/packages.nix 的系统软件列表。EasyTier 不在管理范围内。
+## 两个独立开关
 
-## 手动升级
+[应用加载器](../packages/darwin/default.nix)筛选启用的包，[部署模块](../packages/darwin/module.nix)只处理这些包在 Nix Apps 中的副本。
 
-1. 在上游 Releases 选择目标版本和架构。按包定义中的地址预取文件。以下命令演示 Koodo Reader，升级时把版本号替换为目标版本。
-
-   ```sh
-   version=2.5.1
-   url="https://github.com/koodo-reader/koodo-reader/releases/download/v$version/Koodo-Reader-$version-arm64.dmg"
-   nix store prefetch-file --json "$url"
-   ```
-
-2. 对返回的 storePath 执行 `shasum -a 256`，与 GitHub 发布的摘要核对。将版本号和返回的 SRI 格式 hash 一起写入 versions.json。若上游改变文件命名方式，还需对应调整包定义。
-3. 构建后检查应用标识、版本及签名。
-
-   ```sh
-   out=$(nix build --no-link --print-out-paths .#koodo-reader)
-   app="$out/Applications/Koodo Reader.app"
-   plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist"
-   plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
-   codesign --verify --strict "$app"
-   spctl --assess -vv --type execute "$app"
-   ```
-
-4. 运行 `make check`，确认版本与安全评估后运行 `make airm4`。应用包只读，应通过上述步骤升级。不要将个人数据、下载目录或代理订阅保存在应用包内。
+- `install` 默认为 `true`。设为 `false` 后保留文件，跳过构建、安装和属性处理，也不导出对应 Flake 包。下次系统切换会移除受管副本。
+- `quarantine` 默认为 `true`，不主动清除或补写扩展属性。Nix 下载的文件可能本来就没有隔离标记。仅当信任来源时才设为 `false`。每次系统激活复制完成后会对该应用执行 `/usr/bin/xattr -c`，清除应用包顶层的所有扩展属性，包括隔离标记，不递归处理内部文件。改回 `true` 不会恢复已清除的属性。
 
 ## 迁移和权限
 

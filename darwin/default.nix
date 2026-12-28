@@ -2,6 +2,7 @@
   imports = [
     ./nix.nix
     ./packages.nix
+    ../packages/darwin/module.nix
     ./fonts.nix
     ./defaults.nix
     ./homebrew

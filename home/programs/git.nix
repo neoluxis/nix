@@ -5,6 +5,7 @@
     includes = [ { path = "~/nix/credentials/identity.local"; } ];
     settings = {
       core.editor = "vim";
+      # 首次 git push 时为新分支建立上游跟踪关系，提交时不会自动推送。
       push.autoSetupRemote = true;
     };
   };
