@@ -1,5 +1,8 @@
 {
-  homebrew.brews = [ "gzip" ];
+  homebrew.brews = [ 
+    "gzip"
+    "rustup"
+  ];
   homebrew.casks = [
     "visual-studio-code"
     "iterm2"
