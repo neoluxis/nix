@@ -4,5 +4,7 @@
     cmake
     ninja
     pkg-config
+    nodejs
+    hexo-cli
   ];
 }
